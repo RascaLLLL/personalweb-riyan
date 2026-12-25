@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>HeyRiyan — Planet Portfolio</title>
+    <meta name="description" content="Explore Riyandi Heri Pitono's portfolio as a tiny 3D planet: projects, skills, experience and contact." />
+    <meta name="theme-color" content="#2350b8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://heyriyan.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://heyriyan.vercel.app/" />
+    <meta property="og:title" content="HeyRiyan — Planet Portfolio" />
+    <meta property="og:description" content="Walk around a tiny 3D planet to discover Riyandi Heri Pitono's projects, skills and experience." />
+    <meta property="og:image" content="https://heyriyan.vercel.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <noscript><p style="padding:24px;font-family:sans-serif">This 3D portfolio needs JavaScript. See the <a href="classic.html">classic version</a>.</p></noscript>
+    <canvas id="scene" tabindex="0" aria-label="3D planet portfolio. Use the Map button for a list of all places."></canvas>
+
+    <!-- Intro -->
+    <div id="intro">
+      <div class="intro-card">
+        <p class="eyebrow">Interactive 3D portfolio</p>
+        <h1>HEYRIYAN'S <span class="hl">PLANET</span></h1>
+        <p id="intro-sub" class="lead"></p>
+        <ul class="controls">
+          <li class="desk-only"><kbd>W A S D</kbd> walk &amp; turn</li>
+          <li class="desk-only"><kbd>Shift</kbd> run</li>
+          <li class="desk-only"><kbd>Space</kbd> jump</li>
+          <li class="desk-only"><kbd>E</kbd> open a place</li>
+          <li class="desk-only"><kbd>Scroll</kbd> out to spin the globe</li>
+          <li class="desk-only"><kbd>M</kbd> fast travel map</li>
+          <li class="touch-only"><kbd>Joystick</kbd> walk around</li>
+          <li class="touch-only"><kbd>Tap</kbd> open any building</li>
+          <li class="touch-only"><kbd>Pinch</kbd> out to spin the globe</li>
+        </ul>
+        <div class="row">
+          <button id="start-btn" class="btn" disabled>Loading planet…</button>
+          <a class="btn white" href="classic.html">Classic version</a>
+        </div>
+        <p id="intro-error" class="intro-note hidden">The 3D world couldn't load on this connection. The <a href="classic.html">classic version</a> has everything too.</p>
+        <p class="intro-note">In a hurry? The <a href="classic.html">classic version</a> is a normal one-page portfolio.</p>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <div class="hud" id="hud-tl">
+      <div class="brand">HEYRIYAN</div>
+      <div class="progress">
+        <div class="counts"><span id="progress-text">EXPLORED 0/0</span><span id="star-text" title="Golden stars found">★ 0/0</span></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+    </div>
+    <div class="hud" id="hud-tr">
+      <a class="btn white" id="classic-btn" href="classic.html" title="Classic one-page version">2D</a>
+      <button class="btn white" id="map-btn" title="Quick travel (M)">Map</button>
+      <button class="btn" id="hire-btn">Hire me</button>
+    </div>
+    <div class="hud" id="hud-br">
+      <button class="btn touch-only" id="jump-btn">Jump</button>
+      <button class="btn white" id="time-btn" title="Change the time of day (T)" aria-label="Change the time of day">Day</button>
+      <button class="btn white" id="globe-btn" title="See the whole planet (G)" aria-pressed="false">Globe</button>
+    </div>
+    <div class="hud" id="globe-tip"><span class="desk-only">Drag to spin · scroll to zoom · click anywhere to land</span><span class="touch-only">Drag to spin · pinch to zoom · tap to land</span></div>
+    <div class="hud" id="prompt-wrap">
+      <button id="prompt" class="btn"><kbd class="desk-only">E</kbd><span id="prompt-text"></span></button>
+    </div>
+    <div class="hud desk-only" id="hint"><kbd>WASD</kbd> move · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump · <kbd>E</kbd> open · <kbd>M</kbd> map · <kbd>G</kbd> globe</div>
+
+    <div id="joystick" class="hidden" aria-hidden="true"><div class="knob"></div></div>
+
+    <!-- Info panel -->
+    <aside id="panel" aria-hidden="true" aria-live="polite">
+      <div class="panel-head">
+        <span id="panel-title"></span>
+        <button id="panel-close" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="panel-body" id="panel-body"></div>
+    </aside>
+
+    <!-- Quick travel -->
+    <div id="map" class="modal hidden" role="dialog" aria-label="Quick travel">
+      <div class="modal-card">
+        <div class="panel-head">
+          <span>QUICK TRAVEL</span>
+          <button class="icon-btn" id="map-close" aria-label="Close">✕</button>
+        </div>
+        <div id="map-list" class="map-list"></div>
+        <a class="map-foot" href="classic.html">Prefer a normal page? Open the classic version →</a>
+      </div>
+    </div>
+
+    <div id="toast" role="status"></div>
+    <div id="fade"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

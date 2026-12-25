@@ -1,0 +1,51 @@
+/* Shared design tokens + primitives (3D page and classic page) */
+:root {
+  --lime: #ccff00;
+  --ink: #1b1b1b;
+  --paper: #f9f9f9;
+  --olive: #444933;
+  --muted: #5b5f52;
+  --font: 'Lexend', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  font: 800 14px/1 var(--font);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--lime);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 12px 16px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.08s, box-shadow 0.08s;
+  white-space: nowrap;
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+.btn.white { background: #fff; }
+.btn.ghost { background: #ececec; color: #777; box-shadow: none; cursor: default; transform: none; }
+.btn:focus-visible { outline: 3px solid #4d7cff; outline-offset: 3px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 2px solid var(--ink); background: #fff; padding: 5px 10px; font-weight: 600; font-size: 13px; box-shadow: 2px 2px 0 var(--ink); }
+.chip.lime { background: var(--lime); font-weight: 800; }
+.chip.outline { background: transparent; border-style: dashed; box-shadow: none; }
+
+.tag {
+  background: var(--ink);
+  color: var(--lime);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 7px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
